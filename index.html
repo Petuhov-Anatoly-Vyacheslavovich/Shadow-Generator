@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shadow Generator</title>
+  <link rel="stylesheet" href="assets/styles/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+  <div class="page">
+    <header class="header">
+      <h1 class="header__title">Shadow Generator</h1>
+    </header>
+
+    <!-- Переключатель режимов -->
+    <section class="switcher">
+      <button class="switcher__btn switcher__btn_type_box active" data-mode="box"
+        onclick="showGenerator(this.dataset.mode)">Box Shadow Generator</button>
+      <button class="switcher__btn switcher__btn_type_text" data-mode="text"
+        onclick="showGenerator(this.dataset.mode)">Text Shadow Generator</button>
+    </section>
+
+    <!-- Генератор теней блока -->
+    <section class="generator generator_type_box" id="box-shadow-generator" style="display: block;">
+      <h2 class="generator__title">Box Shadow Generator</h2>
+
+      <!-- Выбор количества теней -->
+      <label class="generator__label" for="shadow-count">Количество теней:</label>
+      <input class="generator__input generator__input_number" tabindex="0" type="number" min="1" max="10" value="1"
+        id="shadow-count"><br>
+
+      <label class="generator__label" for="horizontal">Horizontal:</label>
+      <input class="generator__input" tabindex="0" type="range" min="-20" max="20" value="0" step="1"
+        id="horizontal"><br>
+
+      <label class="generator__label" for="vertical">Vertical:</label>
+      <input class="generator__input" tabindex="0" type="range" min="-20" max="20" value="0" step="1" id="vertical"><br>
+
+      <label class="generator__label" for="blur">Blur Radius:</label>
+      <input class="generator__input" tabindex="0" type="range" min="0" max="20" value="5" step="1" id="blur"><br>
+
+      <label class="generator__label" for="spread">Spread Radius:</label>
+      <input class="generator__input" tabindex="0" type="range" min="-20" max="20" value="0" step="1" id="spread"><br>
+
+      <label class="generator__label" for="opacity">Opacity:</label>
+      <div class="generator__opacity-container">
+        <input class="generator__input" tabindex="0" type="range" min="0" max="1" value="1" step="0.1" id="opacity">
+        <span id="opacity-value"></span>
+      </div>
+
+      <label class="generator__label" for="color">Color:</label>
+      <input class="generator__input_color" tabindex="0" type="color" id="color"><!-- Выбор цвета -->
+
+      <button class="generator__btn" onclick="generateBoxShadow()">Generate Box Shadow</button>
+      <button class="generator__btn" id="copy-btn" style="display: none;"
+        onclick="copyToClipboard('output-box'); showExportButton();">Copy Shadow Code</button>
+      <button class="generator__btn" id="export-btn" style="display: none;" onclick="exportToFile('output-box')">Export
+        to File</button>
+      <pre class="generator__output" id="output-box"></pre>
+      <div class="generator__example_block shadow-box" id="example-box"></div>
+    </section>
+
+    <!-- Генератор теней текста -->
+    <section class="generator generator_type_text" id="text-shadow-generator" style="display: none;">
+      <h2 class="generator__title">Text Shadow Generator</h2>
+
+      <!-- Выбор количества теней -->
+      <label class="generator__label" for="shadow-count-txt">Количество теней:</label>
+      <input class="generator__input generator__input_number" tabindex="0" type="number" min="1" max="10" value="1"
+        id="shadow-count-txt"><br>
+
+      <label class="generator__label" for="horizontal-txt">Horizontal:</label>
+      <input class="generator__input" tabindex="0" type="range" min="-20" max="20" value="0" step="1"
+        id="horizontal-txt"><br>
+
+      <label class="generator__label" for="vertical-txt">Vertical:</label>
+      <input class="generator__input" tabindex="0" type="range" min="-20" max="20" value="0" step="1"
+        id="vertical-txt"><br>
+
+      <label class="generator__label" for="blur-txt">Blur Radius:</label>
+      <input class="generator__input" tabindex="0" type="range" min="0" max="20" value="5" step="1" id="blur-txt"><br>
+
+      <label class="generator__label" for="opacity-txt">Opacity:</label>
+      <div class="generator__opacity-container">
+        <input class="generator__input" tabindex="0" type="range" min="0" max="1" value="1" step="0.1" id="opacity-txt">
+        <span id="opacity-value-txt"></span>
+      </div>
+
+      <label class="generator__label" for="color-txt">Color:</label>
+      <input class="generator__input_color" tabindex="0" type="color" id="color-txt"><!-- Выбор цвета -->
+
+      <button class="generator__btn" onclick="generateTextShadow()">Generate Text Shadow</button>
+      <button class="generator__btn" id="copy-btn-text" style="display: none;"
+        onclick="copyToClipboard('output-text'); showExportButton();">Copy Shadow Code</button>
+      <button class="generator__btn" id="export-btn-text" style="display: none;"
+        onclick="exportToFile('output-text')">Export to File</button>
+      <pre class="generator__output" id="output-text"></pre>
+      <p class="generator__example_text shadow-text" id="example-text">Пример текста</p>
+    </section>
+  </div>
+
+  <!-- Футер с автором и годом -->
+  <footer class="footer">
+    <p>© 2025 Developer: Anatoly Petuhov</p>
+  </footer>
+
+  <script src="assets/scripts/script.js"></script>
+</body>
+
+</html>
